@@ -1,0 +1,71 @@
+
+body {
+    background: #f3f6fb;
+    color: #1d2939;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-navbar {
+    background: #25476a;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(25, 48, 74, .06);
+    overflow: hidden;
+}
+
+.panel-heading {
+    background: #365a7e;
+    color: #fff;
+    padding: 15px 18px;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.form-control {
+    min-height: 40px;
+}
+
+.table {
+    font-size: .88rem;
+}
+
+.table thead th {
+    background: #eef3f8;
+    color: #344b62;
+    white-space: nowrap;
+}
+
+.action-btn {
+    padding: 4px 8px;
+    font-size: .8rem;
+}
+
+.route-text {
+    min-width: 125px;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+#bookingForm {
+    max-width: 100%;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+}
