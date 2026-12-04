@@ -1,0 +1,340 @@
+# 🚌 Bus Travel Booking Management System
+
+A full-stack web-based Bus Travel Booking Management System developed using **Java 17, Spring Boot, Spring Data JPA, MySQL, HTML5, CSS3, Bootstrap 5, and JavaScript**.
+
+The application allows users to manage passenger bookings, maintain travel details, perform CRUD operations, and generate dynamic booking reports.
+
+---
+
+## ✨ Features
+
+- **Dashboard:** Displays all passenger bus bookings and total booking count.
+- **Add Booking:** Add new passenger bookings with automatic booking ID generation.
+- **View Bookings:** Display all booking details in a structured, responsive table.
+- **Update Booking:** Modify passenger, bus number, route, date, seat, and fare details.
+- **Delete Booking:** Delete individual booking records.
+- **Bulk Delete:** Delete multiple selected bookings at once.
+- **Search by Route:** Filter bookings using source and destination.
+- **Search by Date:** Filter bookings based on travel date.
+- **Search by Passenger:** Search passenger names with partial matching.
+- **Input Validation:**
+  - Validates Indian vehicle registration numbers (e.g., `KA-19-AB-1234`).
+  - Ensures source and destination are different.
+  - Restricts seat numbers between 1 and 50.
+  - Prevents duplicate seats for the same bus and travel date.
+  - Ensures travel dates are today or in the future.
+  - Ensures ticket fare is greater than zero.
+- **Indian Currency Format:** Displays ticket fares in Indian Rupees (₹).
+- **Toast Notifications:** Displays success messages when bookings are added, updated, or deleted.
+- **Responsive UI:** Clean and user-friendly interface using Bootstrap 5.
+- **Database Integration:** MySQL database with automatic schema generation using Hibernate.
+- **Docker Support:** Includes a Dockerfile for containerized deployment.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Backend | Java 17, Spring Boot 3.3.5 |
+| Frameworks | Spring Web, Spring Data JPA, Jakarta Validation |
+| Frontend | HTML5, CSS3, Bootstrap 5.3, JavaScript |
+| Database | MySQL |
+| Build Tool | Maven |
+| API | REST API, Fetch API |
+| Containerization | Docker |
+| IDE | Eclipse IDE |
+
+---
+
+## 📂 Project Structure
+
+```text
+BusTravelBookingManagementSystem/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/example/busbooking/
+│       │       ├── BusBookingApplication.java
+│       │       ├── controller/
+│       │       │   └── BusBookingController.java
+│       │       ├── dto/
+│       │       │   └── BusBookingDTO.java
+│       │       ├── entity/
+│       │       │   └── BusBooking.java
+│       │       ├── exception/
+│       │       │   ├── GlobalExceptionHandler.java
+│       │       │   └── ResourceNotFoundException.java
+│       │       ├── repository/
+│       │       │   └── BusRepository.java
+│       │       └── service/
+│       │           ├── BusBookingService.java
+│       │           └── BusBookingServiceImpl.java
+│       │
+│       └── resources/
+│           ├── static/
+│           │   ├── index.html
+│           │   ├── add-booking.html
+│           │   ├── app.js
+│           │   └── style.css
+│           └── application.properties
+│
+├── Dockerfile
+├── pom.xml
+├── README.md
+│
+├── op-1.png
+├── op-2.png
+├── op-3.png
+├── op-4.png
+├── op-5.png
+├── op-6.png
+└── op-7.png
+```
+
+---
+
+## 📋 Requirements
+
+Make sure the following software is installed:
+
+- JDK 17 or later.
+- Eclipse IDE with Spring Tools (STS).
+- Maven.
+- MySQL Server.
+- MySQL Workbench.
+- Docker (optional).
+- Internet connection for downloading Maven dependencies and Bootstrap resources.
+
+---
+
+## 📥 Installation and Import into Eclipse
+
+1. Clone or download this project from GitHub.
+2. Extract the ZIP file if you downloaded the project.
+3. Open Eclipse IDE with Spring Tools.
+4. Select **File → Import → Maven → Existing Maven Projects**.
+5. Browse to the extracted `BusTravelBookingManagementSystem` folder.
+6. Select the `pom.xml` file.
+7. Click **Finish**.
+8. If required, right-click the project and select **Maven → Update Project**.
+
+---
+
+## ⚙️ Database Configuration (MySQL)
+
+The project uses a MySQL database named `bus_booking_db`.
+
+Hibernate automatically creates and updates the `bus_bookings` table using:
+
+```properties
+spring.jpa.hibernate.ddl-auto=update
+```
+
+### Step 1: Create the Database
+
+Open MySQL Workbench and execute:
+
+```sql
+CREATE DATABASE bus_booking_db;
+```
+
+### Step 2: Configure Database Credentials
+
+Open:
+
+`src/main/resources/application.properties`
+
+Configure the following database properties:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/bus_booking_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+
+spring.datasource.username=root
+spring.datasource.password=YOUR_PASSWORD
+```
+
+Replace `YOUR_PASSWORD` with your actual MySQL password.
+
+**Note:** Never upload your actual database password or other sensitive credentials to GitHub.
+
+---
+
+## ▶️ Run the Project
+
+### Option 1: Run Using Eclipse IDE
+
+1. Open `BusBookingApplication.java`.
+2. Right-click the file.
+3. Select **Run As → Spring Boot App**.
+4. Wait until the application starts successfully on port `8080`.
+5. Open the following URL in your browser:
+
+```text
+http://localhost:8080/
+```
+
+### Option 2: Run Using Maven
+
+Open the terminal in the project directory and execute:
+
+```bash
+mvn spring-boot:run
+```
+
+### Option 3: Run Using Docker
+
+Build the Docker image:
+
+```bash
+docker build -t bus-booking-system .
+```
+
+Run the Docker container:
+
+```bash
+docker run -p 8080:8080 bus-booking-system
+```
+
+Open:
+
+```text
+http://localhost:8080/
+```
+
+---
+
+## 🖥️ Application Modules
+
+The application consists of the following modules:
+
+1. **Dashboard:** Displays all active bookings and the total booking count.
+2. **Add New Booking:** Allows users to enter passenger and journey details.
+3. **Manage Bookings:** Displays booking records with Edit, Delete, Refresh, and Bulk Delete options.
+4. **Edit Booking:** Allows users to modify existing booking information.
+5. **Delete Booking:** Supports individual and multiple booking deletions.
+6. **Booking Reports:** Generates reports based on route, travel date, and passenger name.
+
+---
+
+## 🔗 REST API Endpoints
+
+**Base URL:** `/api/v1/bus-bookings`
+
+| Operation | HTTP Method | Endpoint |
+|---|---|---|
+| Add New Booking | POST | `/api/v1/bus-bookings` |
+| View All Bookings | GET | `/api/v1/bus-bookings` |
+| View Booking by ID | GET | `/api/v1/bus-bookings/{id}` |
+| Update Booking | PUT | `/api/v1/bus-bookings/{id}` |
+| Delete Booking | DELETE | `/api/v1/bus-bookings/{id}` |
+| Search by Route | GET | `/api/v1/bus-bookings/reports/route?source={source}&dest={dest}` |
+| Search by Travel Date | GET | `/api/v1/bus-bookings/reports/date?travelDate={YYYY-MM-DD}` |
+| Search by Passenger | GET | `/api/v1/bus-bookings/reports/passenger?passengerName={name}` |
+
+### Sample JSON Request
+
+**POST `/api/v1/bus-bookings`**
+
+```json
+{
+  "passengerName": "Anu Shetty",
+  "busNumber": "KA-19-AB-1234",
+  "source": "Mangalore",
+  "destination": "Bengaluru",
+  "travelDate": "2026-12-01",
+  "seatNumber": 12,
+  "ticketFare": 650.00
+}
+```
+
+---
+
+## 📋 Booking Details
+
+Each booking record contains the following information:
+
+- Booking ID (Automatically generated)
+- Passenger Name
+- Bus Number
+- Source
+- Destination
+- Travel Date
+- Seat Number (1–50)
+- Ticket Fare (₹)
+
+---
+
+## 🧪 Before Project Evaluation
+
+Perform the following checks to verify the application:
+
+1. Open the dashboard and check the existing bookings and total booking count.
+2. Click **Add New Booking** and enter passenger and journey details.
+3. Verify the success notification and automatically generated booking ID.
+4. Check whether the newly created booking appears in the Manage Bookings table.
+5. Edit an existing booking and verify that the changes are saved.
+6. Delete a test booking or test the Bulk Delete functionality.
+7. Navigate to Booking Reports.
+8. Test all three report filters:
+   - Route Report
+   - Travel Date Report
+   - Passenger Report
+9. Click **Show All** to reset the report filters.
+
+---
+
+## 🚀 Live Demo
+
+**Live Application:** [Bus Travel Booking Management System](PASTE_YOUR_DEPLOYED_URL_HERE)
+
+*Note: Replace the placeholder with your deployed application URL. Remove this section if the application is not deployed.*
+
+---
+
+## 💻 GitHub Repository
+
+**Source Code:** [Bus Travel Booking Management System](https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPOSITORY_NAME)
+
+*Replace `RakshithaSShetty07` and `BusTravelBooking` with your actual GitHub username and repository name.*
+
+---
+
+## 📸 Application Screenshots
+
+### 1. Bus Travel Dashboard
+
+
+
+### 2. Add New Booking
+
+![Add New Booking](op-2.png)
+
+### 3. Updated Dashboard (After Adding Booking)
+
+![Updated Dashboard](op-3.png)
+
+### 4. Edit Booking
+
+![Edit Booking](op-4.png)
+
+### 5. Report 1 – Search by Route
+
+![Route Report](op-5.png)
+
+### 6. Report 2 – Search by Travel Date
+
+![Travel Date Report](op-6.png)
+
+### 7. Report 3 – Search by Passenger Name
+
+![Passenger Report](op-7.png)
+
+---
+
+## 👩‍💻 Developed By
+
+**Rakshitha**
+
+Bus Travel Booking Management System – Java Full-Stack Project.
