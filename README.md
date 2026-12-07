@@ -36,8 +36,6 @@ A full-stack web-based Bus Travel Booking Management System developed using **Ja
 
 The project follows a layered architecture in Spring Boot, where each package handles a specific responsibility.
 
-## 3. Project Structure
-
 ```text
 BusTravelBookingManagementSystem/
 │
