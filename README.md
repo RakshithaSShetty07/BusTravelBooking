@@ -153,7 +153,8 @@ In TiDB Cloud (`test` database), `AUTO_ID_CACHE = 1` is enabled on the `bus_book
 ## 8. Application Screenshots
 
 ### Figure 1: Bus Travel Dashboard — Live KPIs, Manage Bookings Table, and Report Controls
-<img width="1907" height="917" alt="Dashboard" src="https://github.com/user-attachments/assets/30381a93-9a73-4ecf-aa57-0cbbe7c95258" />
+<img width="1911" height="920" alt="Add1" src="https://github.com/user-attachments/assets/98bc66eb-f088-4467-85bd-4aea6a69f524" />
+
 
 
 ### Figure 2: Add New Booking — Quick Bus Route Chips, 50-Seat Visual Map, and Booking Form
