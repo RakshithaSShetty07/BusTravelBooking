@@ -32,8 +32,52 @@ A full-stack web-based Bus Travel Booking Management System developed using **Ja
 | **Build & Deployment** | Maven, Docker, Render Cloud Hosting, GitHub |
 
 ---
+## 3. Project Structure
 
-## 3. Booking Entity Details
+The project follows a layered architecture in Spring Boot, where each package handles a specific responsibility.
+
+## 3. Project Structure
+
+```text
+BusTravelBookingManagementSystem/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/example/busbooking/
+│       │       ├── BusBookingApplication.java
+│       │       │
+│       │       ├── controller/
+│       │       │   └── BusBookingController.java
+│       │       │
+│       │       ├── dto/
+│       │       │   └── BusBookingDTO.java
+│       │       │
+│       │       ├── entity/
+│       │       │   └── BusBooking.java
+│       │       │
+│       │       ├── exception/
+│       │       │   ├── GlobalExceptionHandler.java
+│       │       │   └── ResourceNotFoundException.java
+│       │       │
+│       │       ├── repository/
+│       │       │   └── BusRepository.java
+│       │       │
+│       │       └── service/
+│       │           ├── BusBookingService.java
+│       │           └── BusBookingServiceImpl.java
+│       │
+│       └── resources/
+│
+├── target/
+├── Dockerfile
+├── pom.xml
+└── README.md
+```
+
+---
+
+## 4. Booking Entity Details
 
 Each booking record stored in the `bus_bookings` table manages the following attributes:
 
@@ -50,7 +94,7 @@ Each booking record stored in the `bus_bookings` table manages the following att
 
 ---
 
-## 4. REST API Endpoints
+## 5. REST API Endpoints
 
 **Base URL:** `/api/v1/bus-bookings`
 
@@ -68,7 +112,7 @@ Each booking record stored in the `bus_bookings` table manages the following att
 
 ---
 
-## 5. Database & Environment Setup
+## 6. Database & Environment Setup
 
 The application connects to a MySQL-compatible cloud database (**TiDB Cloud** in production or **local MySQL** during development). Sensitive database credentials are injected via environment variables rather than hardcoded in source files:
 
@@ -84,7 +128,7 @@ In TiDB Cloud (`test` database), `AUTO_ID_CACHE = 1` is enabled on the `bus_book
 
 ---
 
-## 6. How to Run Locally
+## 7. How to Run Locally
 
 1. **Clone the Repository:**
    ```bash
@@ -106,7 +150,7 @@ In TiDB Cloud (`test` database), `AUTO_ID_CACHE = 1` is enabled on the `bus_book
 
 ---
 
-## 7. Application Screenshots
+## 8. Application Screenshots
 
 ### Figure 1: Bus Travel Dashboard — Live KPIs, Manage Bookings Table, and Report Controls
 <img width="1907" height="917" alt="Dashboard" src="https://github.com/user-attachments/assets/30381a93-9a73-4ecf-aa57-0cbbe7c95258" />
@@ -147,7 +191,7 @@ In TiDB Cloud (`test` database), `AUTO_ID_CACHE = 1` is enabled on the `bus_book
 
 ---
 
-## 8. Project Evaluation Checklist
+## 9. Project Evaluation Checklist
 
 1. Open the dashboard and verify live KPI counters (**Total Bookings**, **Total TicketFare**, **Today's Departures**, and **Available Buses**).
 2. Click **+ Add New Booking**, select a bus route chip and an available seat box, save the reservation, and verify sequential `BookingID` generation.
@@ -158,7 +202,7 @@ In TiDB Cloud (`test` database), `AUTO_ID_CACHE = 1` is enabled on the `bus_book
 
 ---
 
-## 9. Author Details
+## 10. Author Details
 
 | | |
 | :--- | :--- |
